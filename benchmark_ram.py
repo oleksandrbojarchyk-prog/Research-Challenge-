@@ -1,23 +1,18 @@
-
 import os
 import time
 import csv
 import statistics
 import psutil
-
 RAM_GB = 32
 TRIALS = 5
 OUTPUT = "benchmark_results"
-
 os.makedirs(OUTPUT, exist_ok=True)
 results = []
-
 def get_swap():
     try:
         return psutil.swap_memory()
     except Exception:
         return None
-
 print("RAM PERFORMANCE BENCHMARK")
 
 for trial in range(1, TRIALS + 1):
@@ -54,15 +49,12 @@ for trial in range(1, TRIALS + 1):
     print("Swap:", results[-1]["Swap_Percent"])
     print("Scan:", round(scan_time, 3), "ms")
     print("Task:", round(task_time, 3), "ms")
-
-# Save raw results
 with open(os.path.join(OUTPUT, "raw_results.csv"),
           "w", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=results[0].keys())
     writer.writeheader()
     writer.writerows(results)
 
-# Statistical summary
 metrics = [
     "Used_RAM_GB", "RAM_Percent",
     "Swap_GB", "Swap_Percent",
